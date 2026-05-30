@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecScan | Login</title>
+    <style>
+        body {
+            /* Hacker Terminal Font */
+            font-family: 'Courier New', Courier, monospace;
+            /* Pure Black Background with Grid */
+            background-color: #000000;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            /* All text green by default */
+            color: #00ff41;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* CRT Scanline Overlay Effect */
+        body::after {
+            content: " ";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .login-card {
+            background: #000000;
+            padding: 40px;
+            /* Green Glowing Border */
+            border: 1px solid #00ff41;
+            border-radius: 0; /* Sharp edges for technical look */
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            width: 350px;
+            position: relative;
+            z-index: 5;
+        }
+
+        h2 { 
+            text-align: center; 
+            color: #00ff41; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+            margin-bottom: 30px;
+            border-bottom: 1px solid #00ff41;
+            padding-bottom: 10px;
+        }
+
+        h2::before {
+            content: "> ";
+        }
+
+        .input-group { margin-bottom: 20px; }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 0;
+            border: 1px solid #00441b;
+            background: #050505;
+            color: #00ff41;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00ff41;
+            box-shadow: inset 0 0 5px rgba(0, 255, 65, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover { 
+            background: #00ff41; 
+            color: #000000;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        /* Subtle flicker animation for that old screen feel */
+        @keyframes flicker {
+            0% { opacity: 0.98; }
+            100% { opacity: 1; }
+        }
+        .login-card {
+            animation: flicker 0.1s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>System Login</h2>
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label>Access Key / Username</label>
+                <input type="text" name="username" required autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>Secret Hash / Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit">Execute Authentication</button>
+        </form>
+    </div>
+</body>
+</html>

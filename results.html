@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Vulnerability Report</h1>
+        <p class="target"><strong>Target:</strong> {{ url }}</p>
+        
+        <h2>HTTP Security Headers</h2>
+        {% if headers.get('Error') %}
+            <p class="missing">{{ headers['Error'] }}</p>
+        {% else %}
+            <table>
+                <tr>
+                    <th>Header</th>
+                    <th>Status</th>
+                </tr>
+                {% for header, status in headers.items() %}
+                <tr>
+                    <td>{{ header }}</td>
+                    <td class="{{ 'missing' if status == 'Missing' else 'secure' }}">{{ status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+        <h2>Open Ports (Common)</h2>
+        {% if ports and ports is not mapping %}
+            <ul>
+            {% for port in ports %}
+                <li>Port <strong>{{ port }}</strong> is Open ⚠️</li>
+            {% endfor %}
+            </ul>
+        {% elif ports.error %}
+            <p class="missing">{{ ports.error }}</p>
+        {% else %}
+            <p class="secure">No common ports exposed or host blocked the scan.</p>
+        {% endif %}
+
+        <a href="/" class="button">Run New Scan</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Security Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Web Application Security Testing</h1>
+        <p>Enter a target URL to perform a preliminary vulnerability scan. Ensure you have authorization to scan the target.</p>
+        <form method="POST">
+            <input type="text" name="url" placeholder="example.com" required>
+            <button type="submit">Start Scan</button>
+        </form>
+    </div>
+</body>
+</html>
